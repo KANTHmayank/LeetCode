@@ -5,9 +5,11 @@ class Solution:
         n = len(candidates)
 
         def check(idx:int, sumComb:int):
+            if sumComb == target:
+                res.append(tmp[:])
+                return
             if idx == n:
-                if sumComb == target:
-                    res.append(tmp[:])
+                
                 return
 
             check(idx + 1, sumComb)
@@ -16,7 +18,7 @@ class Solution:
                 tmp.append(candidates[idx])
                 check(idx, sumComb + candidates[idx])
                 tmp.pop()
-                
+
 
         check(0, 0)
         return res
