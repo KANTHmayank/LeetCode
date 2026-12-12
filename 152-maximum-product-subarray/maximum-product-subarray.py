@@ -1,7 +1,7 @@
 class Solution:
     def maxProduct(self, nums: list[int]) -> int:
         best = nums[0]
-        ans = nums[0]
+
         max_prod = nums[0]
         min_prod = nums[0]
         for i in range(1, len(nums)):
@@ -11,7 +11,7 @@ class Solution:
             max_prod = max(a1, max(a2, a3))
             min_prod = min(a1, min(a2, a3))
 
-            best = max(a1, max(max_prod, min_prod))
-            ans = max(ans, best)
+            best = max(best, max(max_prod, min_prod))
+            
 
-        return ans
+        return best
