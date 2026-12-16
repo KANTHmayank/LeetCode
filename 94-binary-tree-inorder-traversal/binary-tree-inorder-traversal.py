@@ -7,10 +7,9 @@
 class Solution:
     def inorderTraversal(self, root: TreeNode | None) -> list[int]:
         ans = []
-        if not root:
-            return ans
+        # if not root:
+        #     return ans
 
-        @cache
         def solve(node):
             if node is None:
                 return
