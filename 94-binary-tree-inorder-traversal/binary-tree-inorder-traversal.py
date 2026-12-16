@@ -10,6 +10,7 @@ class Solution:
         if not root:
             return ans
 
+        @cache
         def solve(node):
             if node is None:
                 return
