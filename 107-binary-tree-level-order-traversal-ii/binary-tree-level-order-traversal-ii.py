@@ -6,9 +6,9 @@
 #         self.right = right
 class Solution:
     def levelOrderBottom(self, root: TreeNode | None) -> list[list[int]]:
-        res = []
+        res = deque()
         if not root:
-            return res
+            return list(res)
 
         dq = deque()
         dq.append(root)
@@ -26,5 +26,5 @@ class Solution:
                 if t.right:
                     dq.append(t.right)
 
-            res.append(tmp)
-        return res[::-1]
+            res.appendleft(tmp)
+        return list(res)
