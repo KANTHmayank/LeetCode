@@ -11,7 +11,7 @@ class Solution:
         self.ans = None
         def solve(node):
             
-            if node == None:
+            if node == None or self.ans is not None:
                 return 0
             left = solve(node.left)
             right = solve(node.right)
