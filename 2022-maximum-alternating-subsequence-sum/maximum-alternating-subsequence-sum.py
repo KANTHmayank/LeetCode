@@ -26,7 +26,7 @@ class Solution:
         # return ans
 
 
-        dp = [[0]* 2 for i in range(n)]
+        # dp = [[0]* 2 for i in range(n)]
 
         bestEven = 0
         bestOdd = nums[0]
