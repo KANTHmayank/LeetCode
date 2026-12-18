@@ -8,10 +8,11 @@
 class Solution:
     
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
-        self.ans = None
+        ans = None
         def solve(node):
+            nonlocal ans
             
-            if node == None or self.ans is not None:
+            if node == None or ans is not None:
                 return 0
             left = solve(node.left)
             right = solve(node.right)
@@ -21,10 +22,10 @@ class Solution:
                 own = 1
             total = own + left + right
 
-            if total == 2 and self.ans == None:
-                self.ans = node
+            if total == 2 and ans == None:
+                ans = node
 
             return total
         
         solve(root)
-        return self.ans
+        return ans
