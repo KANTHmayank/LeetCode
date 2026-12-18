@@ -9,19 +9,23 @@ class Solution:
         if not root:
             return None
 
-        dq = deque()
-        dq.append(root)
+        # dq = deque()
+        # dq.append(root)
 
-        while dq:
+        # while dq:
             
-            t = dq.popleft()
+        #     t = dq.popleft()
 
-            t.left, t.right = t.right, t.left
+        #     t.left, t.right = t.right, t.left
 
-            if t.left:
-                dq.append(t.left)
-            if t.right:
-                dq.append(t.right)
+        #     if t.left:
+        #         dq.append(t.left)
+        #     if t.right:
+        #         dq.append(t.right)
+
+        # return root
+
+        root.left, root.right = self.invertTree(root.right), self.invertTree(root.left)
 
         return root
 
