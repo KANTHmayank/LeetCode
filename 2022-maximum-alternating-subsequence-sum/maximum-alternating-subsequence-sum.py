@@ -28,14 +28,14 @@ class Solution:
 
         dp = [[0]* 2 for i in range(n)]
 
-        dp[0][0] = 0
-        dp[0][1] = nums[0]
+        bestEven = 0
+        bestOdd = nums[0]
 
         for i in range(1,n):
-            dp[i][0] = max(dp[i - 1][1] - nums[i], dp[i - 1][0])
+            bestEven = max(bestOdd - nums[i], bestEven)
 
-            dp[i][1] = max(dp[i - 1][0] + nums[i], dp[i - 1][1])
+            bestOdd = max(bestEven + nums[i], bestOdd)
 
-        return max(dp[n - 1][0], dp[n - 1][1])
+        return max(bestEven, bestOdd)
 
         
