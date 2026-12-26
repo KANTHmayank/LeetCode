@@ -3,23 +3,40 @@ class Solution:
         m = len(word1)
         n = len(word2)
 
-        @cache
-        def solve(i,j):
-            if i >= m and j >= n:
-                return 0
-            if i >= m:
-                return n - j 
-            if j >= n:
-                return m - i 
+        # @cache
+        # def solve(i,j):
+        #     if i >= m and j >= n:
+        #         return 0
+        #     if i >= m:
+        #         return n - j 
+        #     if j >= n:
+        #         return m - i 
 
-            if word1[i] == word2[j]:
-                return solve(i+1, j+1)
+        #     if word1[i] == word2[j]:
+        #         return solve(i+1, j+1)
 
-            insert = 1 + solve(i, j+1)
-            delete = 1 + solve(i+1, j)
-            replace = 1 + solve(i+1, j+1)
+        #     insert = 1 + solve(i, j+1)
+        #     delete = 1 + solve(i+1, j)
+        #     replace = 1 + solve(i+1, j+1)
 
-            return min(insert, min(delete, replace))
+        #     return min(insert, min(delete, replace))
 
-        ans = solve(0,0)
-        return ans
+        # ans = solve(0,0)
+        # return ans
+
+        dp = [[-1]*(n+1) for i in range(m+1)]
+
+        for i in range(m+1):
+            dp[i][0] = i
+        for j in range(n+1):
+            dp[0][j] = j
+
+        for i in range(1,m+1):
+            for j in range(1,n+1):
+                if word1[i-1] == word2[j-1]:
+                    dp[i][j] = dp[i-1][j-1]
+
+                else:
+                    dp[i][j] = 1 + min(dp[i-1][j-1], min(dp[i-1][j], dp[i][j-1]))
+
+        return dp[m][n]
