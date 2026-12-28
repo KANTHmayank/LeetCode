@@ -1,12 +1,9 @@
 class Solution:
     def maximumSum(self, arr: list[int]) -> int:
         n = len(arr)
-        # ans1 = arr[0]
-        # ans2 = arr[0]
-        # v1 = arr[0]
-        # v2 = arr[0]
+        
 
-        dp = [[-1]*2 for i in range(n)]
+        dp = [[None]*2 for i in range(n)]
 
         def solve(i,used):
             
@@ -18,7 +15,7 @@ class Solution:
                     dp[i][used] =  arr[0]
                     return dp[i][used]
             
-            if dp[i][used] != -1:
+            if dp[i][used] != None:
                 return dp[i][used]
 
             if used:
